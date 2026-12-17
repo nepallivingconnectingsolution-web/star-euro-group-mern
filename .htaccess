@@ -1,0 +1,35 @@
+# ==============================================================================
+# Apache .htaccess for STAR GROUP (MERN)
+# Use this when Apache sits in front of the Node.js/Express server (cPanel,
+# Hostinger, or Apache VirtualHost on a VPS).
+# Express serves client/dist, admin/dist, /api, and /uploads on PORT (default 9000).
+# ==============================================================================
+
+Options -Indexes
+
+# Prevent direct web access to sensitive files if placed in web root
+<FilesMatch "(^\.env|package(-lock)?\.json|\.git)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Force HTTPS (skip on localhost)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2. Pass Authorization header (JWT Bearer token) to Node.js
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # 3. Proxy all traffic to the Node.js server (change 9000 if PORT differs in server/.env)
+  RewriteRule ^(.*)$ http://127.0.0.1:9000/$1 [P,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

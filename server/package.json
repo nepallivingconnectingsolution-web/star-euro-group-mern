@@ -1,0 +1,29 @@
+{
+  "name": "star-euro-group-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STAR GROUP API: Express + MongoDB (Mongoose)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "import-sqlite": "node --disable-warning=ExperimentalWarning scripts/import-sqlite.js",
+    "save-starter": "node scripts/save-starter.js",
+    "check-translations": "node scripts/check-translations.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "axios": "^1.22.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.13.3",
+    "multer": "^2.0.0",
+    "nodemailer": "^10.0.10"
+  }
+}
