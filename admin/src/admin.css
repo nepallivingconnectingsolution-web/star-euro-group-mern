@@ -4557,3 +4557,32 @@ img.location-flag-only {
   font-size: 12px;
   color: var(--admin-muted);
 }
+
+/* Password field with eye toggle */
+.pw-field {
+  position: relative;
+}
+
+.pw-field .admin-input {
+  padding-right: 42px;
+}
+
+.pw-eye-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: var(--admin-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.pw-eye-btn:hover {
+  color: var(--admin-primary);
+}
