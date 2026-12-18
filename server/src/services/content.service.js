@@ -20,6 +20,7 @@ const ALLOWED_PAGES = new Set([
   'locations',
   'contact',
   'job-detail',
+  'privacy-policy',
   'footer'
 ]);
 

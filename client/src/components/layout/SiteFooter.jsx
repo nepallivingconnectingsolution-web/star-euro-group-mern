@@ -118,7 +118,7 @@ export default function SiteFooter() {
             {' '}
             <a className="admin-dot" href={ADMIN_HREF} aria-label="Admin sign-in" title="Admin sign-in" data-no-i18n />
           </span>
-          <span><Link className="legal-link" to="/privacy-policy">Privacy Policy</Link> &nbsp;&bull;&nbsp; Terms of Service</span>
+          <span><Link className="legal-link" to={pagePath('privacy-policy', country)}>Privacy Policy</Link> &nbsp;&bull;&nbsp; Terms of Service</span>
         </div>
       </div>
     </footer>

@@ -22,6 +22,7 @@ import ServicesSection from './sections/ServicesSection';
 import ContactPageSection from './sections/ContactPageSection';
 import PageSettingsSection from './sections/PageSettingsSection';
 import SchemaPageSection from './sections/SchemaPageSection';
+import PrivacyPolicySection from './sections/PrivacyPolicySection';
 import ContentSection from './sections/ContentSection';
 import MediaSection from './sections/MediaSection';
 
@@ -45,6 +46,7 @@ const NAV = [
     { view: 'jobs-page', label: 'Jobs Page', icon: '▣', website: true },
     { view: 'locations-page', label: 'Locations Page', icon: '⚑', website: true },
     { view: 'contactpage', label: 'Contact Page', icon: '✉', website: true },
+    { view: 'privacy-policy', label: 'Privacy Policy', icon: '🔒', website: true },
     { view: 'pagesettings', label: 'Page Settings', icon: '⚙', website: true },
     { view: 'content', label: 'Website Content', icon: '✎', website: true },
     { view: 'media', label: 'Media Library', icon: '▣' }
@@ -68,6 +70,7 @@ const SECTIONS = {
   'jobs-page': JobsPageView,
   'locations-page': LocationsPageView,
   contactpage: ContactPageSection,
+  'privacy-policy': PrivacyPolicySection,
   pagesettings: PageSettingsSection,
   content: ContentSection,
   media: MediaSection
