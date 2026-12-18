@@ -61,7 +61,9 @@ export default function PrivacyPolicyPage() {
       .then((res) => res.text())
       .then((text) => {
         const doc = new DOMParser().parseFromString(text, 'text/html');
-        setStaticHtml(doc.querySelector('main')?.innerHTML || doc.body.innerHTML);
+        const header = doc.querySelector('header.legal-hero')?.outerHTML || '';
+        const main = doc.querySelector('main')?.outerHTML || '';
+        setStaticHtml(header || main ? `${header}${main}` : doc.body.innerHTML);
       })
       .catch(() => setStaticHtml(''));
   }, [loaded, hasCms]);
@@ -119,7 +121,7 @@ export default function PrivacyPolicyPage() {
   return (
     <div
       ref={rootRef}
-      className="legal-page container"
+      className="legal-page"
       data-no-i18n
       dangerouslySetInnerHTML={{ __html: staticHtml }}
     />
