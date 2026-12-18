@@ -10,6 +10,23 @@ import PageHero from '../components/common/PageHero';
 import { StatsGrid } from '../components/common/StatsGrid';
 import { ContentBlocks, CustomHtml } from '../components/common/ContentBlocks';
 
+const VALUE_ICONS = [
+  [/transparen/i, '💎'],
+  [/quality|screen/i, '🛡️'],
+  [/speed|fast|quick/i, '⚡'],
+  [/global|reach|world/i, '🌍'],
+  [/complian|legal/i, '⚖️'],
+  [/support|care/i, '🤝'],
+];
+
+function valueIcon(item) {
+  const custom = String(item?.icon || '').trim();
+  if (custom && custom !== '✓' && custom !== '✔') return custom;
+  const title = String(item?.title || '');
+  const match = VALUE_ICONS.find(([pattern]) => pattern.test(title));
+  return match ? match[1] : (custom || '✓');
+}
+
 /* the About page: texts, gallery and extra blocks come from the admin panel (page "about") */
 export default function AboutPage() {
   const location = useLocation();
@@ -75,8 +92,17 @@ export default function AboutPage() {
                     style={{ width: '100%', borderRadius: 'var(--radius)', marginBottom: 16, objectFit: 'cover', aspectRatio: '16/10' }}
                   />
                 )}
-                <div className="service-icon">{item.icon || '✓'}</div>
-                <h3>{item.title}</h3>
+                {item.image ? (
+                  <div className="value-card-head">
+                    <div className="service-icon">{valueIcon(item)}</div>
+                    <h3>{item.title}</h3>
+                  </div>
+                ) : (
+                  <>
+                    <div className="service-icon">{valueIcon(item)}</div>
+                    <h3>{item.title}</h3>
+                  </>
+                )}
                 <p>{item.description}</p>
               </div>
             ))}
