@@ -10,7 +10,7 @@
     "client": "npm run dev --prefix client",
     "admin": "npm run dev --prefix admin",
     "build": "npm run build --prefix client && npm run build --prefix admin",
-    "build:render": "npm run install:all && npm run build",
+    "build:render": "npm install && npm install --prefix server --omit=dev && npm install --prefix client --include=dev && npm install --prefix admin --include=dev && npm run build",
     "start": "npm run start --prefix server",
     "import-sqlite": "npm run import-sqlite --prefix server"
   },
