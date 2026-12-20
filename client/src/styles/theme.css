@@ -441,3 +441,81 @@ html[data-theme="dark"] .gt-success {
   border-color: rgba(127, 214, 164, .35);
   color: #9be3bb;
 }
+
+/* the privacy policy page */
+html[data-theme="dark"] .legal-body,
+html[data-theme="dark"] .legal-cms-page {
+  background: var(--t-bg);
+}
+
+html[data-theme="dark"] .legal-content {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .legal-content h2 {
+  color: #d4515f;
+  border-bottom-color: var(--gold);
+}
+
+html[data-theme="dark"] .legal-content h3 {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .legal-content a {
+  color: #e7b9c2;
+}
+
+html[data-theme="dark"] .legal-content a:hover,
+html[data-theme="dark"] .legal-content a:focus-visible {
+  color: var(--gold-light);
+}
+
+html[data-theme="dark"] .legal-note {
+  background: rgba(233, 173, 53, .12);
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .legal-toc {
+  background: var(--t-surface);
+  border: 1px solid var(--t-border);
+}
+
+html[data-theme="dark"] .legal-toc h2,
+html[data-theme="dark"] .legal-toc li a {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .legal-toc h2 {
+  color: var(--t-muted);
+}
+
+html[data-theme="dark"] .legal-toc li a::before {
+  color: #d4515f;
+}
+
+html[data-theme="dark"] .legal-toc li a {
+  border-bottom-color: var(--t-border);
+}
+
+html[data-theme="dark"] .legal-table th {
+  background: #5c1825;
+  color: #fff;
+}
+
+html[data-theme="dark"] .legal-table td {
+  color: var(--t-text);
+  border-color: var(--t-border);
+}
+
+html[data-theme="dark"] .legal-table tbody tr:nth-child(even) {
+  background: var(--t-surface);
+}
+
+/* the page-not-found page */
+html[data-theme="dark"] .not-found-page {
+  background: radial-gradient(circle at top, #1a1a1e 0%, var(--t-bg) 100%);
+}
+
+html[data-theme="dark"] .nf-card h2 {
+  color: var(--t-text);
+}
