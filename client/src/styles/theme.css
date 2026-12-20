@@ -399,3 +399,45 @@ html[data-theme="dark"] .legal-content {
 html[data-theme="dark"] .legal-content a {
   color: #e7b9c2;
 }
+
+/* the contact form ("Contact us for recruiting services") */
+html[data-theme="dark"] .gt-section {
+  --gt-bg: #0e0e0f;
+  --gt-color: #e8c377;
+  --gt-dark: #d9a441;
+  background: var(--t-bg);
+}
+
+html[data-theme="dark"] .gt-heading {
+  color: var(--t-text);
+  border-bottom-color: var(--t-border);
+}
+
+html[data-theme="dark"] .gt-field > span,
+html[data-theme="dark"] .gt-radios label {
+  color: #e8c377;
+}
+
+html[data-theme="dark"] .gt-field input[type="email"],
+html[data-theme="dark"] .gt-field input[type="text"],
+html[data-theme="dark"] .gt-field input[type="tel"],
+html[data-theme="dark"] .gt-field input:not([type]) {
+  color: var(--t-text);
+  border-bottom-color: rgba(255, 255, 255, .25);
+}
+
+html[data-theme="dark"] .gt-field textarea {
+  background: var(--t-surface);
+  color: var(--t-text);
+  border-color: rgba(255, 255, 255, .18);
+}
+
+html[data-theme="dark"] .gt-note {
+  color: var(--t-muted);
+}
+
+html[data-theme="dark"] .gt-success {
+  background: rgba(46, 125, 70, .22);
+  border-color: rgba(127, 214, 164, .35);
+  color: #9be3bb;
+}
