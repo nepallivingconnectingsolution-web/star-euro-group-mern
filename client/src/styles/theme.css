@@ -403,19 +403,19 @@ html[data-theme="dark"] .legal-content a {
 /* the contact form ("Contact us for recruiting services") */
 html[data-theme="dark"] .gt-section {
   --gt-bg: #0e0e0f;
-  --gt-color: #e8c377;
-  --gt-dark: #d9a441;
+  --gt-color: #7A2634;
+  --gt-dark: #5C1825;
   background: var(--t-bg);
 }
 
 html[data-theme="dark"] .gt-heading {
-  color: var(--t-text);
+  color: #d4515f;
   border-bottom-color: var(--t-border);
 }
 
 html[data-theme="dark"] .gt-field > span,
 html[data-theme="dark"] .gt-radios label {
-  color: #e8c377;
+  color: #d4515f;
 }
 
 html[data-theme="dark"] .gt-field input[type="email"],
