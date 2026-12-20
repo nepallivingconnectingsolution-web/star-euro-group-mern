@@ -5,6 +5,7 @@ import App from './App';
 import LanguageProvider from './i18n/LanguageProvider';
 import './styles/site.css';
 import './styles/legal.css';
+import './styles/theme.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

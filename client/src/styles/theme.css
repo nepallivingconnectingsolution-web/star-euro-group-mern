@@ -1,0 +1,401 @@
+/* =========================================================
+   STAR GROUP — Night mode (dark theme)
+   Active only when <html data-theme="dark"> is set (see utils/theme.js).
+   Bright mode is the default design in site.css and needs no rules here.
+   Brand colors (burgundy, gold) stay; light surfaces become dark ones.
+========================================================= */
+
+html[data-theme="dark"] {
+  --t-bg: #0e0e0f;
+  --t-surface: #17171a;
+  --t-surface-2: #1f1f24;
+  --t-border: rgba(255, 255, 255, .12);
+  --t-text: #f1ede9;
+  --t-muted: #bdb5b7;
+  color-scheme: dark;
+}
+
+/* base */
+html[data-theme="dark"] body {
+  background: var(--t-bg);
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] label,
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .svc-title,
+html[data-theme="dark"] .nf-brand h1,
+html[data-theme="dark"] .nf-card h2,
+html[data-theme="dark"] .gp-head h2,
+html[data-theme="dark"] .ct-card,
+html[data-theme="dark"] .ct-details li b,
+html[data-theme="dark"] .ct-brochure,
+html[data-theme="dark"] .job-tag,
+html[data-theme="dark"] .detail-list li b,
+html[data-theme="dark"] .loc-contact-list li b,
+html[data-theme="dark"] .whyus-item,
+html[data-theme="dark"] .whyus-item:hover .whyus-icon,
+html[data-theme="dark"] .gp-side-btn b,
+html[data-theme="dark"] .fj-form label,
+html[data-theme="dark"] .fj-field svg,
+html[data-theme="dark"] .loc-check li,
+html[data-theme="dark"] .content-block-text h2,
+html[data-theme="dark"] .content-block-text h3 {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .lead,
+html[data-theme="dark"] .stat-label,
+html[data-theme="dark"] .service-card p,
+html[data-theme="dark"] .service-body p,
+html[data-theme="dark"] .job-extras,
+html[data-theme="dark"] .job-location,
+html[data-theme="dark"] .loc-body p,
+html[data-theme="dark"] .chip-rich p,
+html[data-theme="dark"] .content-block-text p,
+html[data-theme="dark"] .content-block-caption,
+html[data-theme="dark"] .loc-detail-block p,
+html[data-theme="dark"] .ct-kicker,
+html[data-theme="dark"] .ct-head p,
+html[data-theme="dark"] .ct-details .lead,
+html[data-theme="dark"] .whyus-modal-content p,
+html[data-theme="dark"] .gp-head p,
+html[data-theme="dark"] .gp-empty,
+html[data-theme="dark"] .gp-side-btn small,
+html[data-theme="dark"] .gp-count,
+html[data-theme="dark"] .svc-body,
+html[data-theme="dark"] .nf-lead,
+html[data-theme="dark"] .form-note,
+html[data-theme="dark"] .service-heading small,
+html[data-theme="dark"] .svc-sub,
+html[data-theme="dark"] .chip-rich p {
+  color: var(--t-muted);
+}
+
+html[data-theme="dark"] .eyebrow {
+  color: var(--gold-light);
+}
+
+/* light section backgrounds become dark */
+html[data-theme="dark"] .section-alt,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .service-icon,
+html[data-theme="dark"] .job-card,
+html[data-theme="dark"] .job-card-image,
+html[data-theme="dark"] .job-tag,
+html[data-theme="dark"] .loc-card,
+html[data-theme="dark"] .loc-flag,
+html[data-theme="dark"] .loc-body,
+html[data-theme="dark"] .loc-detail-flag,
+html[data-theme="dark"] .loc-tags span,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .chip-rich:hover,
+html[data-theme="dark"] .fj-field,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .job-detail-main,
+html[data-theme="dark"] .sidebar-card,
+html[data-theme="dark"] .whyus-item,
+html[data-theme="dark"] .whyus-item:hover,
+html[data-theme="dark"] .whyus-card,
+html[data-theme="dark"] .whyus-arrow,
+html[data-theme="dark"] .whyus-modal-box,
+html[data-theme="dark"] .whyus-modal-close,
+html[data-theme="dark"] .media-slider-arrow,
+html[data-theme="dark"] .gt-field textarea,
+html[data-theme="dark"] .gp-section,
+html[data-theme="dark"] .gp-side,
+html[data-theme="dark"] .gp-side-btn:hover,
+html[data-theme="dark"] .gp-side-btn.active,
+html[data-theme="dark"] .ct-ico-img,
+html[data-theme="dark"] .ct-brochure,
+html[data-theme="dark"] .ct-details,
+html[data-theme="dark"] .nf-card,
+html[data-theme="dark"] .services-visual--empty,
+html[data-theme="dark"] .btn-outline:hover,
+html[data-theme="dark"] .form-success,
+html[data-theme="dark"] .gt-success,
+html[data-theme="dark"] .navbar.scrolled {
+  background: var(--t-surface);
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .loc-tags span,
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .job-tag {
+  background: var(--t-surface-2);
+}
+
+html[data-theme="dark"] .form-success,
+html[data-theme="dark"] .gt-success {
+  background: rgba(46, 125, 70, .22);
+}
+
+html[data-theme="dark"] .loc-tags span {
+  background: rgba(122, 38, 52, .28);
+  color: #f3d6db;
+}
+
+/* cards: a lighter surface than the page, a visible edge and a soft shadow,
+   so every card reads clearly on the dark background */
+html[data-theme="dark"] {
+  --t-card: #1e1e24;
+  --t-card-border: rgba(255, 255, 255, .14);
+  --t-card-shadow: 0 14px 34px rgba(0, 0, 0, .5);
+}
+
+html[data-theme="dark"] :is(
+  .service-card,
+  .stat-card,
+  .job-card,
+  .loc-card,
+  .lg-card,
+  .whyus-card,
+  .whyus-item,
+  .form-card,
+  .sidebar-card,
+  .chip,
+  .nf-card,
+  .job-detail-main,
+  .ct-details,
+  .ct-brochure
+) {
+  background: var(--t-card);
+  border: 1px solid var(--t-card-border);
+  box-shadow: var(--t-card-shadow);
+}
+
+html[data-theme="dark"] :is(
+  .service-card,
+  .stat-card,
+  .job-card,
+  .loc-card,
+  .lg-card,
+  .whyus-card,
+  .whyus-item,
+  .chip
+):hover {
+  border-color: rgba(217, 164, 65, .5);
+}
+
+/* the icon badges inside cards */
+html[data-theme="dark"] .service-icon,
+html[data-theme="dark"] .job-tag {
+  background: #26262d;
+  border: 1px solid var(--t-card-border);
+}
+
+/* the header: over the hero it stays transparent; once scrolled it turns dark */
+html[data-theme="dark"] .navbar.scrolled {
+  border-bottom-color: var(--t-border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+}
+
+html[data-theme="dark"] .navbar.scrolled .brand-text,
+html[data-theme="dark"] .navbar.scrolled .nav-links a {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .navbar.scrolled .burger span {
+  background: var(--t-text);
+}
+
+/* the header toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .45);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.navbar.scrolled .theme-toggle {
+  color: var(--charcoal);
+  border-color: rgba(0, 0, 0, .25);
+}
+
+.navbar.scrolled .theme-toggle:hover {
+  background: rgba(0, 0, 0, .05);
+}
+
+html[data-theme="dark"] .navbar.scrolled .theme-toggle {
+  color: var(--t-text);
+  border-color: rgba(255, 255, 255, .3);
+}
+
+html[data-theme="dark"] .navbar.scrolled .theme-toggle:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+/* language and country menus, and their buttons on a scrolled header */
+html[data-theme="dark"] .navbar.scrolled .lang-btn,
+html[data-theme="dark"] .navbar.scrolled .sc-nav-btn {
+  color: var(--t-text);
+  border-color: rgba(255, 255, 255, .3);
+}
+
+html[data-theme="dark"] .navbar.scrolled .lang-btn:hover,
+html[data-theme="dark"] .navbar.scrolled .sc-nav-btn:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+html[data-theme="dark"] .lang-menu,
+html[data-theme="dark"] .sc-nav-menu {
+  background: var(--t-surface-2);
+  color: var(--t-text);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+}
+
+html[data-theme="dark"] .lang-menu button,
+html[data-theme="dark"] .sc-nav-menu button {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .lang-menu button:hover,
+html[data-theme="dark"] .sc-nav-menu button:hover {
+  background: rgba(255, 255, 255, .07);
+}
+
+html[data-theme="dark"] .lang-menu button.active {
+  background: rgba(122, 38, 52, .45);
+  color: #f6dfe3;
+}
+
+html[data-theme="dark"] .lang-menu small {
+  color: var(--t-muted);
+}
+
+/* country picker (hero bar and modal) */
+html[data-theme="dark"] .sc-hero-bar,
+html[data-theme="dark"] .sc-hero-card,
+html[data-theme="dark"] .sc-country-option,
+html[data-theme="dark"] .sc-modal-card,
+html[data-theme="dark"] .sc-modal-search {
+  background: var(--t-surface);
+  color: var(--t-text);
+  border-color: var(--t-border);
+}
+
+html[data-theme="dark"] .sc-modal-toolbar {
+  background: var(--t-surface-2);
+  border-color: var(--t-border);
+}
+
+html[data-theme="dark"] .sc-hero-bar-head,
+html[data-theme="dark"] .sc-hero-bar-title,
+html[data-theme="dark"] .sc-hero-card-label {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .sc-hero-bar-head svg {
+  stroke: var(--gold-light);
+}
+
+html[data-theme="dark"] .sc-hero-bar-sub {
+  color: var(--t-muted);
+}
+
+html[data-theme="dark"] .sc-hero-card:hover,
+html[data-theme="dark"] .sc-country-option:hover {
+  border-color: var(--gold);
+}
+
+/* chat widget */
+html[data-theme="dark"] .sg-chat-panel,
+html[data-theme="dark"] .sg-chat-form {
+  background: var(--t-surface);
+}
+
+html[data-theme="dark"] .sg-chat-body,
+html[data-theme="dark"] .sg-quick,
+html[data-theme="dark"] .sg-jobcard {
+  background: var(--t-surface-2);
+}
+
+html[data-theme="dark"] .sg-msg.bot {
+  background: var(--t-surface-2);
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .sg-jobcard:hover {
+  background: #2a2a31;
+}
+
+html[data-theme="dark"] .sg-jobcard span {
+  color: var(--t-muted);
+}
+
+html[data-theme="dark"] .sg-quick button {
+  background: var(--t-surface);
+  color: #e7b9c2;
+  border-color: #a24a5b;
+}
+
+html[data-theme="dark"] .sg-chat-form input {
+  background: var(--t-surface-2);
+  color: var(--t-text);
+  border-color: var(--t-border);
+}
+
+html[data-theme="dark"] .sg-msg a {
+  color: #e7b9c2;
+}
+
+/* borders that were light grey */
+html[data-theme="dark"] .job-detail-main,
+html[data-theme="dark"] .sidebar-card,
+html[data-theme="dark"] .form-card,
+html[data-theme="dark"] .loc-card,
+html[data-theme="dark"] .service-card,
+html[data-theme="dark"] .job-card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .ct-details,
+html[data-theme="dark"] .ct-brochure,
+html[data-theme="dark"] .nf-card {
+  border-color: var(--t-border);
+}
+
+/* the mobile menu panel keeps its brand burgundy in both themes */
+html[data-theme="dark"] .nav-links {
+  color: #fff;
+}
+
+/* the privacy policy page */
+html[data-theme="dark"] .legal-content {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .legal-content a {
+  color: #e7b9c2;
+}

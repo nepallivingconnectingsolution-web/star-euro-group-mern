@@ -8,6 +8,7 @@ import { onLiveTopic } from './liveEvents';
 import AdminLogin from './AdminLogin';
 import { AdminContext } from './adminContext';
 import { ToastProvider } from './ui';
+import ThemeToggle from './ThemeToggle';
 import { apiGet, clearSession, currentAdmin, getToken, onUnauthorized, siteUrl } from './adminApi';
 import OverviewSection from './sections/OverviewSection';
 import AccountSection from './sections/AccountSection';
@@ -267,6 +268,7 @@ export default function AdminApp() {
             <div className="brand">
               <span>STAR GROUP</span>
               <small>Administration</small>
+              <ThemeToggle />
             </div>
             {NAV.map((group) => (
               <div key={group.title}>

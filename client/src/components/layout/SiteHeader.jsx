@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { pagePath, countryFromPath } from '../../utils/country';
 import LanguageSwitch from './LanguageSwitch';
+import ThemeToggle from './ThemeToggle';
 import { NavCountryPicker } from '../country/CountryPicker';
 import { useSite } from '../../context/siteContextValue';
 
@@ -83,6 +84,7 @@ export default function SiteHeader() {
 
         <div className="nav-cta">
           {!country && locations.length > 0 && <NavCountryPicker locations={locations} />}
+          <ThemeToggle />
           <LanguageSwitch />
           <Link to={pagePath('jobs', country)} className="btn btn-gold">FIND A JOB</Link>
           <div

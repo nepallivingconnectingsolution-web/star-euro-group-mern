@@ -1,0 +1,306 @@
+/* =========================================================
+   STAR GROUP ADMIN — Night mode (dark theme)
+   Active only when <html data-theme="dark"> is set (see themeUtils.js).
+   The bright design in admin.css is the default and is not changed here.
+   Most colors come from the CSS variables, so they are remapped first;
+   the hardcoded light surfaces and text are then given dark values.
+========================================================= */
+
+html[data-theme="dark"] {
+  --admin-bg: #0f0f11;
+  --admin-surface: #18181c;
+  --admin-surface-soft: #1f1f24;
+  --admin-sidebar: #0b0b0d;
+  --admin-sidebar-hover: #1f1f24;
+  --admin-text: #f1ede9;
+  --admin-muted: #aaa3a5;
+  --admin-border: rgba(255, 255, 255, .10);
+  --admin-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+  --admin-shadow-hover: 0 15px 40px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+/* light surfaces (cards, inputs, tables, modals, buttons) become dark */
+html[data-theme="dark"] :is(
+  .admin-btn-secondary,
+  .admin-search input,
+  .admin-filter,
+  .admin-icon-btn,
+  .admin-textarea,
+  .admin-modal,
+  .admin-page-btn,
+  .admin-quick-action,
+  .admin-quick-action-icon,
+  .admin-publish-bar,
+  .admin-upload,
+  .admin-upload-preview-item,
+  .admin-modal-close,
+  .admin-empty-icon,
+  .admin-table th,
+  th,
+  .refresh-button,
+  .btn-ghost,
+  .job-image-preview,
+  .job-thumb,
+  .job-thumb-empty,
+  .modal,
+  .dashboard-stat,
+  .quick-action,
+  .panel-card,
+  .jobs-filters select,
+  .application-filters select,
+  .summary-chip,
+  .modal-close,
+  .danger-zone,
+  .login-card,
+  .login-field input,
+  .media-card-admin,
+  .media-preview-admin,
+  .country-combo-list,
+  #view-about .admin-select,
+  #view-about .img-upload-field,
+  #view-about .img-upload-preview,
+  #view-about [data-block-row],
+  #view-contact .admin-select,
+  #view-contact [data-contact-info-row],
+  #view-services [data-industry-row],
+  #view-services [data-industry-row] .img-upload-field,
+  .admin-view .panel-card,
+  .admin-view .panel-card .admin-textarea,
+  .admin-view .btn-ghost,
+  .form-section textarea
+) {
+  background-color: var(--admin-surface) !important;
+  color: var(--admin-text) !important;
+  border-color: var(--admin-border) !important;
+}
+
+html[data-theme="dark"] :is(
+  .admin-table tbody tr:hover,
+  tbody tr:hover,
+  .admin-upload:hover,
+  .admin-icon-btn:hover,
+  .admin-page-btn:hover,
+  .admin-btn-secondary:hover,
+  .refresh-button:hover,
+  .btn-ghost:hover,
+  .admin-view .panel-card .panel-card,
+  .country-combo-option.is-active
+) {
+  background-color: var(--admin-surface-soft) !important;
+}
+
+html[data-theme="dark"] :is(.admin-icon-btn.danger:hover) {
+  background: rgba(177, 59, 59, .18) !important;
+}
+
+/* the hover state of the table header row */
+html[data-theme="dark"] :is(.admin-table th, th) {
+  color: var(--admin-muted) !important;
+}
+
+/* labels and secondary text that were dark grey on white */
+html[data-theme="dark"] :is(
+  .admin-form-label,
+  .form-section label,
+  #view-about label,
+  #view-contact label,
+  .admin-view .panel-card label
+) {
+  color: var(--admin-text) !important;
+}
+
+html[data-theme="dark"] :is(
+  .page-heading p,
+  .sidebar-section,
+  .dashboard-stat .stat-label,
+  .dashboard-stat .stat-help,
+  .quick-action span,
+  .recent-job-meta,
+  .activity-text span,
+  .job-title-cell small,
+  .empty-state,
+  .modal-header p,
+  .field-help
+) {
+  color: var(--admin-muted) !important;
+}
+
+html[data-theme="dark"] :is(.refresh-button, .jobs-filters select, .application-filters select) {
+  color: var(--admin-text) !important;
+}
+
+/* status and alert tints: dark tints with light text */
+html[data-theme="dark"] .admin-status-published,
+html[data-theme="dark"] .admin-status-approved {
+  background: rgba(47, 125, 85, .22) !important;
+  color: #7fd6a4 !important;
+}
+
+html[data-theme="dark"] .admin-status-draft,
+html[data-theme="dark"] .admin-status-pending,
+html[data-theme="dark"] .status-pill.draft,
+html[data-theme="dark"] .alert-warning,
+html[data-theme="dark"] .admin-alert-warning {
+  background: rgba(233, 173, 53, .16) !important;
+  color: #f2c86a !important;
+}
+
+html[data-theme="dark"] .admin-status-closed,
+html[data-theme="dark"] .admin-status-rejected,
+html[data-theme="dark"] .admin-alert-error,
+html[data-theme="dark"] .login-message {
+  background: rgba(177, 59, 59, .2) !important;
+  color: #f1a5a5 !important;
+}
+
+html[data-theme="dark"] .status-pill.closed,
+html[data-theme="dark"] .status-pill.archived {
+  background: rgba(255, 255, 255, .08) !important;
+  color: var(--admin-muted) !important;
+}
+
+html[data-theme="dark"] .dashboard-stat .stat-icon,
+html[data-theme="dark"] .quick-action-icon,
+html[data-theme="dark"] .admin-upload-icon {
+  background: rgba(142, 31, 53, .25) !important;
+}
+
+html[data-theme="dark"] .danger-zone {
+  border-color: rgba(177, 59, 59, .45) !important;
+  background: rgba(177, 59, 59, .08) !important;
+}
+
+/* inline styles set in the JSX: these need !important to be overridden */
+html[data-theme="dark"] [style*="background: #fff"],
+html[data-theme="dark"] [style*="background: #faf8f5"],
+html[data-theme="dark"] [style*="background: #f5f2ee"],
+html[data-theme="dark"] [style*="background: #fcfaf8"],
+html[data-theme="dark"] [style*="background: #f6ecee"] {
+  background-color: var(--admin-surface) !important;
+  color: var(--admin-text) !important;
+}
+
+html[data-theme="dark"] [style*="color: #6b6460"],
+html[data-theme="dark"] [style*="color: #888"] {
+  color: var(--admin-muted) !important;
+}
+
+/* the sidebar keeps its own dark look; only the brand block gets the toggle */
+.brand {
+  position: relative;
+}
+
+.admin-theme-toggle {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.admin-theme-toggle:hover {
+  background: rgba(255, 255, 255, .12);
+}
+
+.admin-theme-toggle:focus-visible {
+  outline: 2px solid var(--admin-gold);
+  outline-offset: 2px;
+}
+
+.admin-theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the sign-in page */
+html[data-theme="dark"] .login-page {
+  background:
+    radial-gradient(circle at top left, rgba(142, 31, 53, 0.22), transparent 34%),
+    linear-gradient(135deg, #111113 0%, #0a0a0c 100%) !important;
+}
+
+html[data-theme="dark"] .login-brand h1,
+html[data-theme="dark"] .login-field label {
+  color: var(--admin-text) !important;
+}
+
+html[data-theme="dark"] .login-brand p,
+html[data-theme="dark"] .login-heading p {
+  color: var(--admin-muted) !important;
+}
+
+/* input fields, text areas and dropdowns: dark fill with white text */
+html[data-theme="dark"] :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea
+) {
+  background-color: #111114 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, .16) !important;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] :is(input, select, textarea)::placeholder {
+  color: #8d8789 !important;
+  opacity: 1;
+}
+
+html[data-theme="dark"] :is(input, select, textarea):disabled,
+html[data-theme="dark"] :is(input, select, textarea)[readonly] {
+  background-color: #1a1a1e !important;
+  color: #cfc8c9 !important;
+}
+
+/* the "Editing Website Pages For" bar (inline styles in AdminApp.jsx) */
+html[data-theme="dark"] #wp-country-bar {
+  background-color: var(--admin-surface) !important;
+  border-color: var(--admin-border) !important;
+}
+
+html[data-theme="dark"] #wp-country-bar strong {
+  color: var(--admin-text) !important;
+}
+
+html[data-theme="dark"] #wp-country-bar span:not([role]) {
+  color: var(--admin-muted) !important;
+}
+
+/* inline colors are stored by the browser as rgb(), so match those forms too */
+html[data-theme="dark"] [style*="rgb(255, 255, 255)"],
+html[data-theme="dark"] [style*="rgb(250, 248, 245)"],
+html[data-theme="dark"] [style*="rgb(245, 242, 238)"] {
+  background-color: var(--admin-surface) !important;
+}
+
+html[data-theme="dark"] [style*="rgb(107, 100, 96)"],
+html[data-theme="dark"] [style*="rgb(136, 136, 136)"] {
+  color: var(--admin-muted) !important;
+}
+
+/* table row dividers that were light grey or white */
+html[data-theme="dark"] :is(.admin-table td, .admin-table th, table td, table th, table tr, tbody tr) {
+  border-color: rgba(255, 255, 255, .09) !important;
+}
