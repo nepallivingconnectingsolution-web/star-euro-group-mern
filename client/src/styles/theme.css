@@ -534,3 +534,17 @@ html[data-theme="dark"] .job-detail-main {
   padding: clamp(22px, 3vw, 36px);
   border-radius: 14px;
 }
+
+/* the "Showing details for <country>" banner on the locations section */
+html[data-theme="dark"] .sc-active-banner {
+  background: var(--t-surface);
+  border-color: rgba(212, 81, 95, .35);
+}
+
+html[data-theme="dark"] .sc-active-banner-info {
+  color: var(--t-text);
+}
+
+html[data-theme="dark"] .sc-active-banner-info strong {
+  color: #e8c377;
+}
