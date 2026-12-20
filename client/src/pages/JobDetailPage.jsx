@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useSearchParams, Link, useLocation } from 'react-router-dom';
 import { getJob } from '../services/api/publicApi';
 import { useAsync } from '../hooks/useAsync';
+import { useReveal } from '../hooks/useReveal';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { useLiveTick } from '../hooks/useLiveTick';
 import { pagePath, countryFromPath } from '../utils/country';
@@ -19,6 +20,8 @@ export default function JobDetailPage() {
   const liveTick = useLiveTick(['jobs']);
   const job = useAsync(() => (id ? getJob(id) : Promise.resolve(null)), [id, liveTick]);
   const j = job.data;
+  /* the details and side panel start hidden; this shows them once the job has loaded */
+  useReveal([job.loading, j?.id]);
 
   useEffect(() => {
     if (j) document.title = `${j.title || 'Job'} — ${j.country || ''} | STAR GROUP`;
