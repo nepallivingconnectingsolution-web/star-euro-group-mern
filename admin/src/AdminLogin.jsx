@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { login, loginStatus, saveSession } from './adminApi';
+import mainLogo from './assets/logo.png';
 
 function formatCountdown(totalSeconds) {
   const mins = Math.floor(totalSeconds / 60);
@@ -67,19 +68,17 @@ export default function AdminLogin({ onSignedIn }) {
   return (
     <div className="login-page">
       <div className="login-shell">
-        <div className="login-brand">
-          <div className="login-brand-mark">SG</div>
-          <h1>STAR GROUP</h1>
-          <p>Administration Portal</p>
-        </div>
-
         <section className="login-card">
           {bannerMessage && <div className="login-message" role="alert">{bannerMessage}</div>}
 
-          <div className="login-heading">
-            <h2>Admin Login</h2>
-            <p>Sign in to manage your STAR GROUP website.</p>
-          </div>
+          <header className="login-card-head">
+            <div className="login-card-logo">
+              <img src={mainLogo} alt="STAR GROUP logo" />
+            </div>
+            <span className="login-eyebrow">Administration Portal</span>
+            <h2>Welcome back!</h2>
+            <p>Sign in to manage your STAR GROUP account</p>
+          </header>
 
           <form onSubmit={submit}>
             <div className="login-field">

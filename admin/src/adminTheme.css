@@ -304,3 +304,77 @@ html[data-theme="dark"] [style*="rgb(136, 136, 136)"] {
 html[data-theme="dark"] :is(.admin-table td, .admin-table th, table td, table th, table tr, tbody tr) {
   border-color: rgba(255, 255, 255, .09) !important;
 }
+
+/* the main STAR GROUP logo on the sign-in page */
+.login-brand-logo {
+  display: block;
+  width: auto;
+  height: 84px;
+  max-width: 260px;
+  margin: 0 auto 14px;
+  object-fit: contain;
+}
+
+/* the sign-in card header: logo, eyebrow, "Welcome back" */
+.login-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 4px 0 28px;
+}
+
+.login-card-logo {
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #ffffff 0%, #f5ece6 100%);
+  box-shadow: 0 12px 30px rgba(142, 31, 53, .18), inset 0 0 0 1px rgba(142, 31, 53, .08);
+}
+
+.login-card-logo img {
+  width: 64px;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--admin-primary);
+}
+
+.login-card-head h2 {
+  margin: 10px 0 8px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--admin-text);
+}
+
+.login-card-head p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--admin-muted);
+}
+
+.login-card-head::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  margin-top: 18px;
+  border-radius: 3px;
+  background: var(--admin-gold);
+}
+
+html[data-theme="dark"] .login-card-logo {
+  background: linear-gradient(145deg, #26262c 0%, #1c1c21 100%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
