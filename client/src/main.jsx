@@ -5,13 +5,17 @@ import App from './App';
 import LanguageProvider from './i18n/LanguageProvider';
 import './styles/site.css';
 import './styles/legal.css';
+import './styles/notice.css';
+import NoticeProvider from './components/common/NoticeProvider';
 import './styles/theme.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <LanguageProvider>
-        <App />
+        <NoticeProvider>
+          <App />
+        </NoticeProvider>
       </LanguageProvider>
     </BrowserRouter>
   </StrictMode>

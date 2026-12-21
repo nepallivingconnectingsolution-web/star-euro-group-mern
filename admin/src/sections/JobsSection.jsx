@@ -2,12 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { apiGet, apiSend } from '../adminApi';
 import { useAdmin } from '../adminContext';
 import { useToast } from '../toastContext';
+import { useConfirm } from '../confirmContext';
 import JobForm from './JobForm';
 
 const STATUS_LABEL = { published: 'Published', draft: 'Draft', closed: 'Closed', archived: 'Archived' };
 
 export default function JobsSection() {
   const toast = useToast();
+  const askConfirm = useConfirm();
   const { reload } = useAdmin();
   const [jobs, setJobs] = useState([]);
   const [search, setSearch] = useState('');
@@ -44,7 +46,7 @@ export default function JobsSection() {
 
   async function changeStatus(job, next) {
     const verb = { published: 'publish', draft: 'move to draft', closed: 'close', archived: 'archive' }[next] || 'update';
-    if (!window.confirm(`Are you sure you want to ${verb} "${job.title}"?`)) return;
+    if (!(await askConfirm({ title: `${verb[0].toUpperCase()}${verb.slice(1)} job?`, message: `Are you sure you want to ${verb} "${job.title}"?` }))) return;
     try {
       await apiSend(`/jobs/${encodeURIComponent(job.id)}`, 'PUT', { ...job, status: next });
       toast(`Job ${verb}ed successfully.`);
@@ -80,7 +82,7 @@ export default function JobsSection() {
   }
 
   async function remove(job) {
-    if (!window.confirm(`DELETE "${job.title}"?\n\nThis permanently removes the job from the database.`)) return;
+    if (!(await askConfirm({ title: `Delete "${job.title}"?`, message: 'This permanently removes the job from the database.', confirmLabel: 'Delete', danger: true }))) return;
     try {
       await apiSend(`/jobs/${encodeURIComponent(job.id)}`, 'DELETE');
       toast('Job deleted.');

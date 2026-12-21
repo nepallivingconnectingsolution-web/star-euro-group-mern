@@ -3,9 +3,11 @@ import { apiGet, apiSend } from '../adminApi';
 import { useAdmin } from '../adminContext';
 import { Modal } from '../ui';
 import { useToast } from '../toastContext';
+import { useConfirm } from '../confirmContext';
 
 export default function ContactsSection() {
   const toast = useToast();
+  const askConfirm = useConfirm();
   const { reload } = useAdmin();
   const [contacts, setContacts] = useState([]);
   const [viewing, setViewing] = useState(null);
@@ -38,7 +40,7 @@ export default function ContactsSection() {
   }
 
   async function remove(contact) {
-    if (!window.confirm('Delete this enquiry? This cannot be undone.')) return;
+    if (!(await askConfirm({ title: 'Delete enquiry?', message: 'This cannot be undone.', confirmLabel: 'Delete', danger: true }))) return;
     try {
       await apiSend(`/contact/${contact.id}`, 'DELETE');
       toast('Enquiry deleted.');

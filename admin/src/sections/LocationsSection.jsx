@@ -3,6 +3,7 @@ import { apiGet, apiSend } from '../adminApi';
 import { flagFromCountry } from '../data/countries';
 import { useAdmin } from '../adminContext';
 import { useToast } from '../toastContext';
+import { useConfirm } from '../confirmContext';
 import LocationForm from './LocationForm';
 
 const flagImage = (flag) => {
@@ -17,6 +18,7 @@ const flagImage = (flag) => {
 
 export default function LocationsSection() {
   const toast = useToast();
+  const askConfirm = useConfirm();
   const { reload } = useAdmin();
   const [locations, setLocations] = useState([]);
   const [search, setSearch] = useState('');
@@ -47,7 +49,7 @@ export default function LocationsSection() {
   }
 
   async function remove(location) {
-    if (!window.confirm(`DELETE "${location.country}"?\n\nThis permanently removes the location from the database.`)) return;
+    if (!(await askConfirm({ title: `Delete "${location.country}"?`, message: 'This permanently removes the location from the database.', confirmLabel: 'Delete', danger: true }))) return;
     try {
       await apiSend(`/locations/${encodeURIComponent(location.id)}`, 'DELETE');
       toast('Location deleted.');

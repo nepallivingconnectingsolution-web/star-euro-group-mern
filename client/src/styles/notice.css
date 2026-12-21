@@ -1,0 +1,113 @@
+/* =========================================================
+   Notice card: replaces the browser's alert box on the public site.
+   Bright by default; night mode follows the saved theme.
+========================================================= */
+
+.notice-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(17, 17, 17, .55);
+  backdrop-filter: blur(3px);
+  animation: noticeFade .18s ease;
+}
+
+.notice-card {
+  position: relative;
+  width: min(420px, 100%);
+  padding: 32px 28px 26px;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #1d1d1d;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .25);
+  border-top: 4px solid #7A2634;
+  animation: noticeRise .2s ease;
+}
+
+.notice-card.error {
+  border-top-color: #b13b3b;
+}
+
+.notice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #7A2634;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.notice-card.error .notice-icon {
+  background: #b13b3b;
+}
+
+.notice-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #111111;
+}
+
+.notice-card p {
+  margin: 0 0 22px;
+  font-size: .98rem;
+  line-height: 1.6;
+  color: #4a4a4a;
+}
+
+.notice-btn {
+  min-width: 140px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #7A2634;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.notice-btn:hover {
+  background: #5C1825;
+}
+
+.notice-btn:focus-visible {
+  outline: 2px solid #D9A441;
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .notice-card {
+  background: #18181c;
+  color: #f1ede9;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, .6);
+}
+
+html[data-theme="dark"] .notice-card h3 {
+  color: #f1ede9;
+}
+
+html[data-theme="dark"] .notice-card p {
+  color: #bdb5b7;
+}
+
+@keyframes noticeFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes noticeRise {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}

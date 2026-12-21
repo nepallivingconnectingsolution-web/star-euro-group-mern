@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { sendApplication } from '../../services/api/publicApi';
+import { useNotice } from '../../context/noticeContext';
 
 /* the application form in the job's side panel: details and documents, sent to the server */
 export default function JobApplyForm({ jobId }) {
   const [sent, setSent] = useState(false);
+  const notify = useNotice();
   const submit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -13,9 +15,9 @@ export default function JobApplyForm({ jobId }) {
       await sendApplication(new FormData(form));
       form.reset();
       setSent(true);
-      alert('Your application has been submitted successfully.');
+      notify({ tone: 'success', title: 'Application submitted', message: 'Your application has been submitted successfully.' });
     } catch (error) {
-      alert(error.message || 'There was an issue submitting your application. Please try again.');
+      notify({ tone: 'error', message: error.message || 'There was an issue submitting your application. Please try again.' });
     } finally {
       if (button) { button.disabled = false; button.textContent = 'SUBMIT APPLICATION →'; }
     }

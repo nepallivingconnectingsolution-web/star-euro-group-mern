@@ -1,0 +1,107 @@
+/* =========================================================
+   Confirmation card (replaces the browser's confirm box).
+   Uses the admin's color variables, so it follows bright and night mode.
+========================================================= */
+
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 8, 9, .55);
+  backdrop-filter: blur(3px);
+  animation: confirmFade .18s ease;
+}
+
+.confirm-card {
+  width: min(440px, 100%);
+  padding: 26px 26px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+  color: var(--admin-text);
+  box-shadow: var(--admin-shadow-hover);
+  animation: confirmRise .2s ease;
+}
+
+.confirm-card h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--admin-text);
+}
+
+.confirm-card p {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: var(--admin-muted);
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm-btn {
+  min-width: 96px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, transform .1s;
+}
+
+.confirm-btn:active {
+  transform: scale(.98);
+}
+
+.confirm-btn:focus-visible {
+  outline: 2px solid var(--admin-gold);
+  outline-offset: 2px;
+}
+
+.confirm-btn.cancel {
+  background: transparent;
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+.confirm-btn.cancel:hover {
+  background: var(--admin-surface-soft);
+}
+
+.confirm-btn.ok {
+  background: var(--admin-primary);
+  color: #fff;
+}
+
+.confirm-btn.ok:hover {
+  background: var(--admin-primary-dark);
+}
+
+.confirm-btn.ok.danger {
+  background: var(--admin-red);
+}
+
+.confirm-btn.ok.danger:hover {
+  background: #922e2e;
+}
+
+@keyframes confirmFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes confirmRise {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}

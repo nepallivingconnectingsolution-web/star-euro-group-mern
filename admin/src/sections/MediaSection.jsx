@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { apiGet, apiSend, apiUpload } from '../adminApi';
 import { useToast } from '../toastContext';
+import { useConfirm } from '../confirmContext';
 
 const isImage = (f) => /^image\//.test(f.mimeType || '') || /\.(jpe?g|png|webp|gif|svg)$/i.test(f.name);
 
 /* Media Library: every uploaded file, with upload from files or a folder, and delete */
 export default function MediaSection() {
   const toast = useToast();
+  const askConfirm = useConfirm();
   const [files, setFiles] = useState([]);
   const fileInput = useRef(null);
   const folderInput = useRef(null);
@@ -34,7 +36,7 @@ export default function MediaSection() {
   }
 
   async function remove(name) {
-    if (!window.confirm('Delete this file from the media library?')) return;
+    if (!(await askConfirm({ title: 'Delete file?', message: 'This file will be removed from the media library.', confirmLabel: 'Delete', danger: true }))) return;
     try {
       await apiSend(`/media/${encodeURIComponent(name)}`, 'DELETE');
       toast('Media file deleted.');

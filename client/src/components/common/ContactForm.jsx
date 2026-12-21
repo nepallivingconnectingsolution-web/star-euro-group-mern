@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { sendContact } from '../../services/api/publicApi';
+import { useNotice } from '../../context/noticeContext';
 
 const EMPTY = { fullName: '', email: '', company: '', role: 'Employer', message: '' };
 
@@ -8,6 +9,7 @@ export default function ContactForm({ title, note1, note2, country = '' }) {
   const [form, setForm] = useState(EMPTY);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const notify = useNotice();
 
   const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -19,7 +21,7 @@ export default function ContactForm({ title, note1, note2, country = '' }) {
       setForm(EMPTY);
       setSent(true);
     } catch (error) {
-      alert(error.message || 'There was an issue sending your message. Please try again.');
+      notify({ tone: 'error', message: error.message || 'There was an issue sending your message. Please try again.' });
     } finally {
       setSending(false);
     }

@@ -7,7 +7,7 @@ import mainLogo from './assets/logo.png';
 import { onLiveTopic } from './liveEvents';
 import AdminLogin from './AdminLogin';
 import { AdminContext } from './adminContext';
-import { ToastProvider } from './ui';
+import { ConfirmProvider, ToastProvider } from './ui';
 import ThemeToggle from './ThemeToggle';
 import { apiGet, clearSession, currentAdmin, getToken, onUnauthorized, siteUrl } from './adminApi';
 import OverviewSection from './sections/OverviewSection';
@@ -262,6 +262,7 @@ export default function AdminApp() {
 
   return (
     <ToastProvider>
+      <ConfirmProvider>
       <AdminContext.Provider value={contextValue}>
         <div className="app">
           <aside className="sidebar">
@@ -327,6 +328,7 @@ export default function AdminApp() {
           </main>
         </div>
       </AdminContext.Provider>
+      </ConfirmProvider>
     </ToastProvider>
   );
 }

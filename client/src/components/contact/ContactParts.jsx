@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { sendContact } from '../../services/api/publicApi';
+import { useNotice } from '../../context/noticeContext';
 import { CT_INFO_ICONS, CT_SOCIAL, CT_TIMELINE_ICONS } from './contactIcons';
 import { safeUrl } from '../../utils/url';
 
@@ -123,6 +124,7 @@ export function ContactPageForm({ form: f, showPhone, country = '' }) {
   const [values, setValues] = useState(EMPTY);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const notify = useNotice();
   const placeholder = (key, fallback) => f[`${key}Placeholder`] ?? fallback;
   const buttonText = f.submitText ?? f.buttonText ?? 'Submit';
 
@@ -143,9 +145,9 @@ export function ContactPageForm({ form: f, showPhone, country = '' }) {
       await sendContact(payload);
       setValues(EMPTY);
       setSent(true);
-      alert('Thank you. Your message has been sent successfully.');
+      notify({ tone: 'success', title: 'Thank you', message: 'Your message has been sent successfully.' });
     } catch (error) {
-      alert(error.message || 'There was an issue sending your message. Please try again.');
+      notify({ tone: 'error', message: error.message || 'There was an issue sending your message. Please try again.' });
     } finally {
       setSending(false);
     }

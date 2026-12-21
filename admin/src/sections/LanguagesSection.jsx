@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { apiGet, apiSend } from '../adminApi';
 import { Modal } from '../ui';
 import { useToast } from '../toastContext';
+import { useConfirm } from '../confirmContext';
 
 /* Languages: which languages visitors can pick, their translations, and custom texts */
 export default function LanguagesSection() {
   const toast = useToast();
+  const askConfirm = useConfirm();
   const [languages, setLanguages] = useState([]);
   const [newLang, setNewLang] = useState({ code: '', name: '', nativeName: '', rtl: false });
   const [editing, setEditing] = useState(null); // language being edited (modal)
@@ -99,8 +101,8 @@ export default function LanguagesSection() {
                   <td style={{ whiteSpace: 'nowrap' }}>
                     {l.code !== 'en' && <button type="button" className="btn btn-ghost" onClick={() => setTranslating(l.code)}>Translations</button>} {' '}
                     <button type="button" className="btn btn-ghost" onClick={() => setEditing(l)}>Edit</button> {' '}
-                    <button type="button" className="btn btn-danger" onClick={() => {
-                      if (!window.confirm(`Remove language "${l.code}"?\n\nIt disappears from the website immediately and its custom translations are deleted. Visitors using it are switched to the default language.`)) return;
+                    <button type="button" className="btn btn-danger" onClick={async () => {
+                      if (!(await askConfirm({ title: `Remove "${l.code}"?`, message: 'It disappears from the website immediately and its custom translations are deleted. Visitors using it are switched to the default language.', confirmLabel: 'Remove', danger: true }))) return;
                       run(apiSend(`/languages/${encodeURIComponent(l.code)}`, 'DELETE'), 'Language removed.').then((ok) => { if (ok && translating === l.code) setTranslating(''); });
                     }}>Remove</button>
                   </td>
