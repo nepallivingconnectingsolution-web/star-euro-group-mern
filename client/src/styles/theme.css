@@ -548,3 +548,8 @@ html[data-theme="dark"] .sc-active-banner-info {
 html[data-theme="dark"] .sc-active-banner-info strong {
   color: #e8c377;
 }
+
+/* the job photo box in night mode */
+html[data-theme="dark"] .job-detail-image {
+  background: var(--t-surface-2);
+}
