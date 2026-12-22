@@ -124,7 +124,6 @@ html[data-theme="dark"] .navbar.scrolled {
   color: var(--t-text);
 }
 
-html[data-theme="dark"] .loc-tags span,
 html[data-theme="dark"] .chip,
 html[data-theme="dark"] .job-tag {
   background: var(--t-surface-2);

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { pagePath, toSlug } from '../../utils/country';
 import { formatSalary } from '../../utils/salary';
+import DOMPurify from 'dompurify';
 
 const ICON_MONEY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></svg>';
 const ICON_PIN = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
@@ -18,8 +19,6 @@ export default function Jobs({ job, country }) {
   const [place, setPlace] = useState('');
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-
-  console.log({job})
 
   const countries = useMemo(() => [...new Set(job?.map((j) => j?.country)?.filter(Boolean))], [job]);
   const list = useMemo(
@@ -129,7 +128,7 @@ function JobSlide({ job, country, className, depth, front }) {
 
 /* a fixed icon; display: contents keeps the icon as a direct child of the list item */
 function Icon({ svg }) {
-  return <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: svg }} />;
+  return <span style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(String(svg ?? ''), { USE_PROFILES: { svg: true, svgFilters: true } }) }} />;
 }
 
 function toTitle(slug) {

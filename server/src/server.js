@@ -20,8 +20,11 @@ async function start() {
       console.error('############################################################');
       process.exit(1);
     }
-    if (config.corsOrigin === '*') {
-      console.warn('[security] CORS_ORIGIN is "*" in production. Set CORS_ORIGIN to your domain.');
+    if (config.corsOrigin === '*' || !config.corsOrigin) {
+      console.warn('[security] CORS_ORIGIN is not set, so other websites cannot call the API. Set it only if another site needs to.');
+    }
+    if (config.adminPasswordSync) {
+      console.warn('[security] ADMIN_PASSWORD_SYNC is "true": the admin password is reset from .env on every start. Set it to "false" now.');
     }
   }
 

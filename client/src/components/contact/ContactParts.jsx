@@ -1,10 +1,14 @@
 import { useState } from 'react';
+import DOMPurify from 'dompurify';
 import { sendContact } from '../../services/api/publicApi';
 import { useNotice } from '../../context/noticeContext';
 import { CT_INFO_ICONS, CT_SOCIAL, CT_TIMELINE_ICONS } from './contactIcons';
 import { safeUrl } from '../../utils/url';
 
 /* the icon tables are looked up only by their own keys, so a word like "constructor" matches nothing */
+/* icons and text from the admin panel are cleaned before they are drawn */
+const svgOnly = (svg) => DOMPurify.sanitize(String(svg ?? ''), { USE_PROFILES: { svg: true, svgFilters: true } });
+
 const iconOf = (table, key) => (Object.prototype.hasOwnProperty.call(table, key) ? table[key] : '');
 
 const escapeText = (value) => String(value ?? '')
@@ -37,7 +41,7 @@ function infoIconKey(item) {
 }
 
 export function ContactHeading({ text }) {
-  return <h2 dangerouslySetInnerHTML={{ __html: headingHTML(text) }} />;
+  return <h2 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(headingHTML(text)) }} />;
 }
 
 export function ContactTimeline({ items }) {
@@ -58,7 +62,7 @@ function TimelineItem({ item, index }) {
 
   let icon = null;
   if (imageUrl) icon = <span className="ct-ico ct-ico-img"><img src={imageUrl} alt="" loading="lazy" /></span>;
-  else if (iconSvg) icon = <span className="ct-ico" dangerouslySetInnerHTML={{ __html: iconSvg }} />;
+  else if (iconSvg) icon = <span className="ct-ico" dangerouslySetInnerHTML={{ __html: svgOnly(iconSvg) }} />;
 
   return (
     <div className={`ct-item ${side} reveal visible`}>
@@ -92,7 +96,7 @@ function InfoItem({ item }) {
     <li>
       {item.label && <b>{item.label}</b>}
       <div className="ct-line">
-        {svg && <span className="ct-ico-sm" dangerouslySetInnerHTML={{ __html: svg }} />}
+        {svg && <span className="ct-ico-sm" dangerouslySetInnerHTML={{ __html: svgOnly(svg) }} />}
         <span className="lead">
           {href ? <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{value}</a> : value}
         </span>

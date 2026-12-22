@@ -22,9 +22,32 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(helmet({
   crossOriginResourcePolicy: { policy: 'cross-origin' },
-  contentSecurityPolicy: false
+  /* only the website's own files, the APIs it uses, the maps and the photos may load;
+     inline scripts are not allowed (the theme script lives in its own file) */
+  contentSecurityPolicy: {
+    useDefaults: true,
+    directives: {
+      'default-src': ["'self'"],
+      'script-src': ["'self'", "'sha256-4oJl8q5BK0Fz/LEGdgzWA8L4kDO/94hYPVvuGUMe8sQ='"],
+      'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+      'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com'],
+      'img-src': ["'self'", 'data:', 'blob:', 'https:'],
+      'media-src': ["'self'", 'blob:', 'https:'],
+      'connect-src': ["'self'", 'https:'],
+      'frame-src': ["'self'", 'https:'],
+      'object-src': ["'none'"],
+      'frame-ancestors': ["'self'"]
+    }
+  }
 }));
-app.use(cors({ origin: config.corsOrigin === '*' ? '*' : config.corsOrigin.split(',').map((s) => s.trim()) }));
+/* development: any origin. production: only the origins listed in CORS_ORIGIN (none if it is not set,
+   because the website and the admin panel are served by this same server) */
+const openCors = config.corsOrigin === '*' && config.nodeEnv !== 'production';
+app.use(cors({
+  origin: openCors
+    ? '*'
+    : (config.corsOrigin === '*' ? false : config.corsOrigin.split(',').map((s) => s.trim()))
+}));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(sanitizeInput);

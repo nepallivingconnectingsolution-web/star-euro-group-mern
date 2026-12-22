@@ -11,6 +11,8 @@ const { nextId } = require('./counter.service');
 const { toId } = require('../utils/ids');
 const { APPLICATION_DOCUMENTS: DOCUMENTS, APPLICATION_STATUSES } = require('../constants');
 
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 /* adds the job's title and the links to the documents */
 function present(application, job) {
   const out = { ...application, jobTitle: job ? job.title : null, jobCountry: job ? job.country : null };
@@ -43,7 +45,16 @@ async function submit(body = {}, uploaded = {}) {
     return { error: 'fullName, phone and email are required' };
   }
 
+  if (!EMAIL_PATTERN.test(value('email'))) {
+    await removeUploaded(uploaded);
+    return { error: 'Please enter a valid email address.' };
+  }
+
   const job = value('jobId') ? await Job.findOne({ id: value('jobId') }).lean() : null;
+  if (value('jobId') && (!job || job.status !== 'published')) {
+    await removeUploaded(uploaded);
+    return { error: 'This job is not accepting applications.' };
+  }
   const stored = {};
   Object.entries(DOCUMENTS).forEach(([type, { field }]) => {
     const file = uploaded[type] && uploaded[type][0];

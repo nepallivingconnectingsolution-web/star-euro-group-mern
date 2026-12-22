@@ -27,6 +27,10 @@ dist-ssr
 server/.env
 client/.env
 admin/.env
+.env.example
+server/.env.example
+client/.env.example
+admin/.env.example
 server/old-sqlite/
 *.db
 *.db-shm

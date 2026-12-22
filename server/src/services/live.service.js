@@ -10,6 +10,18 @@
 
 const clients = new Set();
 
+/* a limit on open live connections, so one visitor cannot hold the server open */
+const MAX_CLIENTS = 1000;
+const MAX_PER_IP = 10;
+const perIp = new Map();
+
+function removeClient(res) {
+  if (!clients.delete(res)) return;
+  const left = (perIp.get(res.liveIp) || 1) - 1;
+  if (left > 0) perIp.set(res.liveIp, left);
+  else perIp.delete(res.liveIp);
+}
+
 /* the topic a request changes, by its first path segment (null = nothing to announce) */
 const TOPIC_BY_SEGMENT = {
   jobs: 'jobs',
@@ -22,13 +34,13 @@ const TOPIC_BY_SEGMENT = {
 
 function safeWrite(res, chunk) {
   if (res.writableEnded || res.destroyed) {
-    clients.delete(res);
+    removeClient(res);
     return;
   }
   try {
     res.write(chunk);
   } catch {
-    clients.delete(res);
+    removeClient(res);
   }
 }
 
@@ -39,6 +51,12 @@ function publish(topic) {
 
 /* GET /api/events: keeps the connection open and sends each change as it happens */
 function subscribe(req, res) {
+  const ip = req.ip || 'unknown';
+  if (clients.size >= MAX_CLIENTS || (perIp.get(ip) || 0) >= MAX_PER_IP) {
+    return res.status(503).json({ error: 'Too many live connections. Please refresh the page later.' });
+  }
+  perIp.set(ip, (perIp.get(ip) || 0) + 1);
+  res.liveIp = ip;
   req.setTimeout(0);
   res.setTimeout(0);
   res.set({
@@ -50,7 +68,7 @@ function subscribe(req, res) {
   res.flushHeaders();
   safeWrite(res, ': connected\n\n');
   clients.add(res);
-  const cleanup = () => clients.delete(res);
+  const cleanup = () => removeClient(res);
   req.on('close', cleanup);
   res.on('close', cleanup);
   res.on('error', cleanup);
