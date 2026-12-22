@@ -7,6 +7,7 @@ import { textLines } from '../utils/text';
 import { flagFromCountry } from '../data/countries';
 import { useI18n } from '../i18n/i18nContext';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { useReveal } from '../hooks/useReveal';
 import FlagImage from '../components/common/FlagImage';
 import PageHero from '../components/common/PageHero';
 import { LocSection, MediaItem, TextBlock, VideoBlock } from '../components/location/LocationParts';
@@ -22,6 +23,8 @@ export default function LocationDetailPage() {
   const id = params.get('id') || '';
   const { data: l, loading, missing } = useLiveLocation(id);
   const { pick, lang } = useI18n();
+  /* the sections fade in on scroll; they only do so when this runs after the content loads */
+  useReveal([loading, l?.id]);
 
   useEffect(() => {
     if (l) document.title = `${l.displayName || l.country} | STAR GROUP Recruitment`;
@@ -53,6 +56,8 @@ export default function LocationDetailPage() {
   const translatedExtras = l.translations && l.translations[lang] && Array.isArray(l.translations[lang].extraSections)
     ? l.translations[lang].extraSections
     : [];
+  /* the main text: the Overview, else the card description the admin wrote, else the specialty */
+  const aboutText = L('overview') || L('cardSummary') || L('specialty');
   const heroImage = l.bannerUrl || l.imageUrl;
   const website = L('website') || l.website;
   const websiteHref = website ? safeUrl(website) : '';
@@ -77,8 +82,8 @@ export default function LocationDetailPage() {
         <div className="container">
           <div className="job-detail-grid">
             <div className="job-detail-main">
-              <LocSection title={`About ${countryName}`} show={Boolean(L('overview') || L('specialty'))}>
-                <TextBlock text={L('overview') || L('specialty')} />
+              <LocSection title={`About ${countryName}`} show={Boolean(aboutText)}>
+                <TextBlock text={aboutText} />
               </LocSection>
               <LocSection title="Industries We Recruit For" show={industries.length > 0}>
                 <div className="loc-tags">{industries.map((item, i) => <span key={i}>{item}</span>)}</div>
@@ -122,7 +127,7 @@ export default function LocationDetailPage() {
                   ))}
                 </div>
               </LocSection>
-              {!L('overview') && !L('specialty') && !L('visaProcess') && !extras.length && !gallery.length && !videos.length && (
+              {!aboutText && !L('visaProcess') && !extras.length && !gallery.length && !videos.length && (
                 <p className="lead">More details for this destination are coming soon.</p>
               )}
             </div>
